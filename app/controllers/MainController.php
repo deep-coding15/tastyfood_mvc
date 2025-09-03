@@ -30,21 +30,21 @@ class MainController extends WebController
     );
   }
 
-  public function loginTraitement(){
+  /* public function loginTraitement(){
     if($_SERVER['REQUEST_METHOD'] === "POST"){
       $data = $_POST;
     }
     $email = $data['email'];
     $password = $data['password'];
-
-  }
+    
+  } */
   public function signup() {
     return Template::render(
       "views/authentification/signup.php"
     );
   }
 
-  public function signupTraitement(){
+  /* public function signupTraitement(){
     if($_SERVER['REQUEST_METHOD'] === "POST"){
       $data = $_POST;
     }
@@ -56,7 +56,7 @@ class MainController extends WebController
     $password = trim($data['password']) ?? '';
 
     
-  }
+  } */
   function client($id)
   {
       echo "Voici le client avec l'identifiant $id";

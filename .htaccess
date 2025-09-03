@@ -1,6 +1,7 @@
 # .htaccess à la racine du projet
 Options -Indexes
 RewriteEngine On
+RewriteBase /php/tastyfood_mvc
 
 # Si le fichier ou dossier n'existe pas
 RewriteCond %{REQUEST_FILENAME} !-f

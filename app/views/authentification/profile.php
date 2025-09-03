@@ -18,6 +18,8 @@ ini_set('display_errors', 1);
 // Récupération des infos utilisateur depuis la session
 //$user = $_SESSION->user;
 ?>
+<?php
+if(session_status() === PHP_SESSION_ACTIVE) : ?>
 
 <section class="container">
   <style>
@@ -113,3 +115,4 @@ ini_set('display_errors', 1);
     });
   </script>
 </section>
+<?php endif;?>

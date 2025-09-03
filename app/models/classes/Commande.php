@@ -17,12 +17,12 @@ class Commande extends Entite
 
     // Liste blanche pour éviter les valeurs invalides
 
-    public function __construct(int $id_commande = false, int $id_client, float $prix_unitaire, ?string $date_commande = null, string $status = 'en_cours')
+    public function __construct(int $id_client, ?int $id_commande = null, float $prix_unitaire = 0.0, ?string $date_commande = null, string $status = 'en_cours')
     {
         if (!in_array($status, self::$TYPE_AUTORISES, true)) {
             throw new InvalidArgumentException("Statut invalide : $status");
         }
-        if($id_commande !== false)
+        if($id_commande !== null)
             $this->id_commande = $id_commande;
         $this->date_commande = new DateTime($date_commande);
         $this->id_client = $id_client;

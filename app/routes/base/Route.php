@@ -129,6 +129,11 @@ class Route
                 }
             }
 
+            /**Deboggage */
+            /* echo "<pre>Target : $target</pre>";
+            echo "<pre>Matched route : $match</pre>";
+            print_r($matches[1]);
+ */
             try {
                 $refMeth = null;
                 switch (gettype(Route::$routes[$match])) {

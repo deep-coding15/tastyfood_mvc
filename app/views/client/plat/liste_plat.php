@@ -1,3 +1,7 @@
+<?php 
+/* echo '<pre>'; 
+var_dump($_SESSION);
+echo '</pre>'; */?>
 <div class="grid grid-cols-1 gap-4 mt-8">
   <h2 class="text-3xl font-bold text-center mb-4">
     Des plats faits maison, avec amour, livrés chez vous.
@@ -23,7 +27,7 @@
             <span class="text-lg font-semibold text-green-600">
               <?= number_format($plat->prix, 2) ?> DH
             </span>
-            <a href="/php/tastyfood_mvc/public/client/plat/commander/<?= $plat->id ?>"
+            <a href="/php/tastyfood_mvc/public/plat/commander/<?= $plat->id ?>"
               class="bg-blue-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-blue-700 transition">
               Commander
             </a>

@@ -272,7 +272,14 @@ class UtilisateurModele extends SQL
         'prenom' => $user['prenom'],
       ]
     );
-
+    /* SessionManager::set(
+      'client',
+      [
+        'id' => $lastClientId,
+        'pseudo' => $userI->login,
+        'id_util' => $userI->id
+      ]
+      ); */
     // Active le compte uniquement s’il n'est pas déjà actif
     if ((int)$user['is_active'] === 0) {
       $sqlVerify = "UPDATE utilisateur SET is_active = 1 WHERE email = :email";
@@ -355,11 +362,27 @@ class UtilisateurModele extends SQL
                 ]
       );
       //$this->sessionManager->regenerateSession($user, $role);
+
+      $stmt = $this->getPdo()->prepare('insert into clients (pseudo, id_utilisateur) values (:pseudo, :id_uti)');
+      $stmt->execute(
+        [
+          ':pseudo' => $userI->login,
+          ':id_uti' => $userI->id
+        ],
+      );
+      $lastClientId = $this->getPdo()->lastInsertId();
+      $client = $this->getPdo()->query('SELECT * FROM clients WHERE id = ' . $lastClientId);
+      $_SESSION['client'] =[
+        'id' => $lastClientId,
+        'pseudo' => $userI->login,
+        'id_util' => $userI->id
+      ];
+      echo 'hi';
       $message = "Vos informations de connection ont été enregistré avec succès";
       return true;
     } else {
       var_dump($resultStatus);
-      throw new Exception("L'enregistrement del'utilisateur dans la base de données a echoué");
+      throw new Exception("L'enregistrement de l'utilisateur dans la base de données a echoué");
     }
   }
 }

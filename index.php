@@ -1,4 +1,9 @@
 <?php
+/* echo '<pre>';
+print_r($_GET);
+echo '</pre>'; */
+?>
+<?php
 
 use App\Routes\Base\Router as BaseRouter;
 

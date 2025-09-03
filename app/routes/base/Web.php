@@ -41,22 +41,30 @@ class Web
 
     BaseRoute::Add('/public/utilisateur', [$utilisateurController, 'liste']);
 
-
     BaseRoute::Add('/public/admin/plat', [$platController, 'liste']);
     BaseRoute::Add('/public/admin/plat/create', [$platController, 'ajouter']);
     BaseRoute::Add('/public/admin/plat/show/{platId}', [$platController, 'show']);
     BaseRoute::Add('/public/admin/plat/edit/{platId}', [$platController, 'edit']);
     BaseRoute::Add('/public/admin/plat/update/{platId}', [$platController, 'update']);
     BaseRoute::Add('/public/admin/plat/delete/{platId}', [$platController, 'delete']);
+    
 
     BaseRoute::Add('/public/admin/menu', [$menuAdminController, 'liste']);
+      
+    BaseRoute::Add('/public/plat/commande/confirmation', [$platClientController, 'confirmation']);
+    BaseRoute::Add('/public/plat/commande/echec', [$platClientController, 'echec']);
+
+    BaseRoute::Add('/public/plat/commande/{platId}', [$platClientController, 'platCommande']);
+    BaseRoute::Add('/public/plat/commander/{platId}', [$platClientController, 'platCommander']);
+    BaseRoute::Add('/public/plat/{type}', [$platClientController, 'accueil']);
 
     BaseRoute::Add('/public/plat', [$platClientController, 'accueil']);
-    BaseRoute::Add('/public/plat/{type}', [$platClientController, 'accueil']);
 
     BaseRoute::Add('/public/menu', [$menuClientControlleur, 'liste']);
     // /php/tastyfood_mvc/public/client/plat
     
+    
+
     BaseRoute::Add('/public/logout', [$authController, 'destroy']);
     
     BaseRoute::Add('/about', function () {
